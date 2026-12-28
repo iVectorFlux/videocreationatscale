@@ -1,18 +1,24 @@
 # Zawvee short video production rules
 
-This file governs work inside this folder. Follow the current user brief first. Default assignment is one original 30-second K–12 video in English. Produce the files, review them and record completion. No posting, social copy, hashtags, account changes or recurring jobs are implied. X is the first destination, followed by TikTok, Instagram Reels, YouTube Shorts and LinkedIn. Use one clean vertical master and one share copy without platform watermarks.
+This file governs work inside this folder. Follow the current user brief first. Default assignment is one original 30-second K–12 video in English. Produce the files, review them and record completion. Include a conversational caption and two hashtags in post.txt every time. Do not post, change accounts or schedule recurring jobs unless asked. X is the first destination, followed by TikTok, Instagram Reels, YouTube Shorts and LinkedIn. Use one clean vertical master and one share copy without platform watermarks.
+
+## Production entry point
+
+Run commands from the Git root. In the local social media video platform folder, first enter studio. Read [the shared engine guide](engine/README.md) and [the caption guide](editorial/README.md). All new episodes use lesson.json, script.md and narration.wav in the assigned folder. The lesson author supplies a post hook, supporting line and one topic tag. The renderer adds #Zawvee, typography, timing, subtitles and closing artwork. Never invent reach or performance claims.
+
+If ZAWVEE_HOST is configured, use tools/team.py for all assignments and submissions. Do not use the worker’s local queue. Finish and review on the coordinator only. If no host is configured, the local checkout is the coordinator.
 
 ## 1. Look before you design
 
 1. Watch [Z0000, V2](reference/Zawvee-Float-v2.mp4) with sound. It establishes pacing, colour, purposeful movement, selective captions and a spoken platform close. The old bold headlines are superseded.
 2. Watch the [native 4K typography study](reference/study/master-4k.mp4) or its [1080p copy](reference/study/share.mp4). Use the middle column of [the type comparison](reference/typography.png). The [V2 frame sequence](reference/sequence.jpg) is a fallback when videos are unavailable.
 3. Inspect [the reusable 4K ending](brand/outro-4k.mp4). The hand, bounce, wordmark, domain and brand line are fixed. The standalone clip starts cleanly on paper and contains no foil or water. Use [the smaller ending](brand/outro.mp4) for previews. Both contain the spoken line. Never layer the line twice.
-4. Read [the template](template/film.js). This is a **worked example**. Replace its entire foil lesson, captions, art, forces and timing with the claimed subject. Keep its drawing helpers, dimensions, font loading, deterministic frame function and final handoff. Do not submit the example or a recoloured copy. The older [V2 source](reference/film.js) is for inspection only.
+4. Use [the shared renderer](engine/stage.js) and adapt one of the [JSON examples](examples). Match the claim ID. Each brief includes three hook examples. Borrow their structure when the topic differs. The original template/film.js is reserved for maintaining legacy projects. Do not edit the renderer, font, logo, colour tokens or template to make an individual episode.
 5. Treat the reference files, brand folder and shared template as read-only during an episode. Work only in the assigned job. If MP4s are missing, restore the media bundle as described in README.md. Design can start from the stills. Final export depends on the approved outro.
 
 ## 2. Set up and reserve work
 
-Use a local Mac or Linux checkout with Python 3.9+, Node, Playwright with Chromium and FFmpeg with libx264 and AAC. Run commands from this project root. On this Mac, `source tools/env.sh` selects the local FFmpeg and existing Playwright if available. On another machine install FFmpeg on PATH, run `npm install` and `npx playwright install chromium`. Set `CHROME=1` only to use an installed Google Chrome. Set `FFMPEG` to an absolute executable path when needed. Confirm `node -p "require('playwright/package.json').version"` and `ffmpeg -version`. The tracker itself needs only Python until finish. Use a local disk supporting POSIX file locks and atomic rename.
+Use a local Mac or Linux checkout with Python 3.9+, Node, Playwright with Chromium and FFmpeg with libx264 and AAC. Run commands from this project root. On this Mac, `source tools/env.sh` selects the local FFmpeg and existing Playwright if available. On another machine install FFmpeg on PATH, run `npm ci` and `npx playwright install chromium`. Set `CHROME=1` only to use an installed Google Chrome. Set `FFMPEG` to an absolute executable path when needed. Confirm `node -p "require('playwright/package.json').version"` and `ffmpeg -version`. The tracker itself needs only Python until finish. Use a local disk supporting POSIX file locks and atomic rename.
 
 ```sh
 source tools/env.sh
@@ -25,7 +31,7 @@ Replace editor-01 with your own unique worker ID. Save the returned ID, agent, t
 
 - One/day is the default. The first free local calendar date from today receives slot 01. Use `--date YYYY-MM-DD` for a specific earliest release date. These are planned release slots. Creation timestamps are UTC. The historical pilot has no reserved future slot.
 - To produce ten in one session for ten daily releases use `claim --agent batch-01 --count 10`. To reserve ten on one date use `--count 10 --per-day 10` only when requested. Existing slots are skipped. A batch coordinator must hand off the returned jobs with the exact registered agent and token. Alternatively each worker claims independently. Never combine both approaches for one assignment.
-- Work in `videos/YYYY-MM-DD/NN-Z####-token/`. The token separates retries. Never reuse another worker’s frames or audio. Each folder starts with brief.json, qa.json and a source directory. Keep script.md, captions.srt, source/lesson.wav, source/film.js, master-4k.mp4 and share.mp4 there. Store research, edit notes and asset provenance with the job. Use private storage for voice state and credentials.
+- Work in `videos/YYYY-MM-DD/NN-Z####-token/`. The token separates retries. Never reuse another worker’s frames or audio. Each folder starts with brief.json, qa.json and a source directory. Keep script.md, captions.srt, lesson.json, narration.wav, post.txt, master-4k.mp4 and share.mp4 there. Store research, edit notes and asset provenance with the job. Use private storage for voice state and credentials.
 - Look at the latest ten completed topics and current claims. Check the underlying explanation and visual trick, not just the title. Avoid repeating a concept with a cosmetic number change. When there is a genuine collision, release with the related ID in the reason and select a different explicit ID. Flag catalog corrections for the coordinator. Avoid changing an existing ID’s meaning.
 - A single worker owns each job. Researchers and reviewers can supply notes without claiming again. Use one checkout for all workers. Git, email, copied JSON and file sync across machines cannot coordinate locks. For remote teams, one coordinator runs all queue commands in the authoritative checkout.
 
@@ -97,7 +103,7 @@ Prefer two lines. Allow three short lines for the opening. Use line spacing arou
 
 ## 7. Selective captions and equations
 
-Screen captions are emphasis. Show the question, an important change, the reveal and the takeaway. Omit redundant narration. Leave room for a silent visual beat. Maintain a separate full timed English SRT for accessibility, including the closing speech. Keep at most two subtitle lines, break at a phrase boundary, and sync to the recording. Check with subtitles enabled and disabled. Posting captions are outside this workflow.
+Screen captions are emphasis. Show the question, an important change, the reveal and the takeaway. Omit redundant narration. Leave room for a silent visual beat. Maintain a separate full timed English SRT for accessibility, including the closing speech. Keep at most two subtitle lines, break at a phrase boundary, and sync to the recording. Check with subtitles enabled and disabled. Supply the social post separately in post.txt. Use one concrete, human opening and a supporting detail that rewards watching. Do not repeat the full transcript.
 
 Use a formula when it makes the explanation easier. Introduce the idea visually, define symbols, then animate the comparison. Keep one relationship on screen at once. Ensure values, units, arrow lengths, direction and inequalities all agree. In the pilot the upward buoyant force is smaller than weight during sinking, then equal to weight for the resting floating boat. Avoid implying every foil ball sinks, or that buoyancy alone determines acceleration while drag is substantial. For young children, “upward push” and “weight” can be enough. Never force an equation into an unrelated topic.
 
@@ -105,21 +111,25 @@ Use a formula when it makes the explanation easier. Introduce the idea visually,
 
 Use one clear, friendly, conversational English narrator with natural curiosity and no exaggerated character voices. Keep the same voice across a series when available. For Sound the pilot used the Detroit planetarium guide from the VoiceCaster catalogue, ID `voice_vc_e73ffe29789c_4026c777cbb0498cb636720228260356`. Use the available audio skill and follow its voice and rights procedures. Read numbers and equations naturally. Check the delivered words and actual pauses by ear.
 
-Render narration dry. Mix a restrained original instrumental bed or leave breathing space. Use purposeful effects only at matching actions. Start music around 16–22 dB below speech and adjust by ear. Target the finished mix around −16 LUFS integrated with true peaks at or below −1 dBTP, without sacrificing clarity. Check on phone speakers and headphones. Export the lesson mix as 48 kHz stereo PCM WAV lasting 25.2 seconds. Leave the final 0.2 seconds clear of speech. The build pads or trims to 25.2 and fades the last 0.2. Never use this to cut off a sentence.
+Render narration dry. Mix a restrained original instrumental bed or leave breathing space. Use purposeful effects only at matching actions. Start music around 16–22 dB below speech and adjust by ear. Target the finished mix around −16 LUFS integrated with true peaks at or below −1 dBTP, without sacrificing clarity. Check on phone speakers and headphones. Supply a PCM WAV lasting up to 25.2 seconds. The engine creates a 48 kHz stereo lesson mix. Leave the final 0.2 seconds clear of speech. The build pads or trims to 25.2 and fades the last 0.2. Never use this to cut off a sentence.
 
-The ending says “Explore more with Zawvee, the learning platform for curious kids.” The brand sounds like “Zah-vee”. Always spell it **Zawvee** in prose and show **zawvee.com**. Use the exact orange hand and black dot from brand/zawvee_data.js, or the supplied transparent/white PNG for approved static placements. The closing animation already handles the rising hand, bounce, upward move, wordmark, platform line and website. Keep both closing SRT cues from reference/Zawvee-Float.srt, renumbering them after the lesson.
+The ending says “Explore more with Zawvee, the learning platform for curious kids.” The brand sounds like “Zah-vee”. Always spell it **Zawvee** in prose and show **zawvee.com**. Use the exact orange hand and black dot from brand/zawvee_data.js, or the supplied transparent/white PNG for approved static placements. The closing animation already handles the rising hand, bounce, upward move, wordmark, platform line and website. The engine adds both closing subtitle cues automatically.
 
 ## 9. Render and inspect
 
-Set JOB to the exact folder returned by claim, relative to this root. Render selected times first. The example accepts seconds in the lesson interval. Inspect the resulting stills in the job’s source/stills. Preview with the local index.html and click the canvas to play lesson.wav. The browser preview covers the lesson only.
+Set JOB to the exact directory from the claim. Write lesson.json according to engine/lesson.schema.json. Include an original post object with hook, body and topicTag. Keep captions.srt for speech and post.txt for the shareable copy. Check and preview can run before audio is ready.
 
 ```sh
 source tools/env.sh
 JOB="videos/YYYY-MM-DD/NN-Z####-token"
-(cd "$JOB/source" && node render.mjs 0 2.5 6 10 14 18 22 24.9)
-bash tools/build.sh "$JOB"
+python3 tools/studio.py check "$JOB"
+python3 tools/studio.py preview "$JOB"
+# After checking the storyboard and supplying narration.wav
+python3 tools/studio.py render "$JOB"
 ffmpeg -hide_banner -i "$JOB/share.mp4" -af ebur128=peak=true -f null -
 ```
+
+On a remote worker, replace render with `python3 tools/team.py submit "$JOB"`. On a coordinator, use `python3 tools/studio.py render --pending` for up to ten submitted jobs. No background scheduling is assumed. Legacy episode maintainers may use tools/build.sh for old canvas jobs and must supply post.txt separately.
 
 The script renders 756 lesson frames, appends the 144-frame outro and embeds optional English subtitles. It replaces renders in this job only. Preserve earlier approved versions separately. Review the final encoded master and share copy. A missing font, wrong resolution, silent voice or truncated closing line is a failed export. Use `bash tools/outro.sh` only for a coordinated rebuild of the canonical 4K clip from the brand source and supplied outro.mp4 audio.
 
@@ -132,6 +142,7 @@ The script renders 756 lesson frames, appends the 144-frame outro and embeds opt
 
 **Review checklist.** Complete the assigned qa.json after watching the export in real time. Enter the reviewer name, enough source_notes to verify the explanation and set each boolean true only after checking it.
 
+- post — Read post.txt aloud. Verify the hook fits the lesson, the copy sounds human and the only hashtags are #Zawvee and one topic tag. Edit the post fields in lesson.json if needed and render again.
 - facts — Recompute numbers, signs, dimensions, phrasing and limiting conditions. Can a learner answer the opening question?
 - rights — Verify provenance of visuals, audio, brand, fonts and any external material. Keep sensitive data out of commits.
 - motion — Check the first frame, transitions, fastest movement, physical contacts and final rest. Look for frame jumps and visual artefacts.
@@ -160,4 +171,4 @@ For multiple workers, one coordinator may run `python3 tools/watch.py` in the fo
 - Verify checks archived export hashes. If a file is missing after transfer, restore its original bytes before concluding the topic is available. Retain previous approved versions and document revisions. Do not change archived files behind the tracker.
 - Run `python3 tools/test_queue.py` in the configured environment after tracker changes. It operates in a temporary project. The media portion runs only when the local study exports are present.
 
-Return the two video links, subtitle file, subject, grade band, planned date, ID and updated counts. Report any unresolved issue honestly. Never claim a video has been posted just because it has been created.
+Return the two video links, paste the complete post with both hashtags, link post.txt and the subtitle file, subject, grade band, planned date, ID and updated counts. Report any unresolved issue honestly. Never claim a video has been posted just because it has been created.

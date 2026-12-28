@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "id": "Z0842",
+  "title": "Which angles land together?",
+  "scenes": [
+    {
+      "at": 0,
+      "heading": ["Same speed.", "Same range?"],
+      "visual": {
+        "kind": "projectile",
+        "angle": 30,
+        "speed": 10,
+        "gravity": 9.81
+      },
+      "note": "Level ground, no air resistance"
+    },
+    {
+      "at": 4,
+      "heading": ["Launch at 30°"],
+      "visual": {
+        "kind": "projectile",
+        "angle": 30,
+        "speed": 10,
+        "gravity": 9.81
+      },
+      "equation": "v = 10 m/s"
+    },
+    {
+      "at": 8,
+      "heading": ["Try 60°"],
+      "visual": {
+        "kind": "projectile",
+        "angle": 60,
+        "speed": 10,
+        "gravity": 9.81
+      },
+      "equation": "v = 10 m/s"
+    },
+    {
+      "at": 12,
+      "heading": ["Compare distances"],
+      "visual": {
+        "kind": "bars",
+        "items": [
+          {
+            "label": "30°",
+            "value": 8.83
+          },
+          {
+            "label": "60°",
+            "value": 8.83
+          }
+        ]
+      },
+      "note": "Horizontal range in metres"
+    },
+    {
+      "at": 16,
+      "heading": ["What about 45°?"],
+      "visual": {
+        "kind": "graph",
+        "values": [0, 5.1, 8.83, 10.19, 8.83, 5.1, 0],
+        "x": "0° to 90°",
+        "y": "Range (m)"
+      },
+      "note": "Equal steps of 15°"
+    },
+    {
+      "at": 21,
+      "heading": ["Matching angles"],
+      "visual": {
+        "kind": "projectile",
+        "angle": 60,
+        "speed": 10,
+        "gravity": 9.81
+      },
+      "equation": "30° + 60° = 90°"
+    }
+  ],
+  "speech": [
+    {
+      "start": 0,
+      "end": 3.8,
+      "text": "On level ground, ignore air resistance."
+    },
+    {
+      "start": 4,
+      "end": 7.8,
+      "text": "Launch a ball at thirty degrees."
+    },
+    {
+      "start": 8,
+      "end": 11.8,
+      "text": "Try sixty degrees at the same speed."
+    },
+    {
+      "start": 12,
+      "end": 15.7,
+      "text": "The higher shot lands just as far away."
+    },
+    {
+      "start": 16,
+      "end": 20.8,
+      "text": "Range peaks at forty-five degrees. Look at the symmetry."
+    },
+    {
+      "start": 21,
+      "end": 24.9,
+      "text": "Angles that add to ninety degrees give equal ranges."
+    }
+  ],
+  "post": {
+    "hook": "Two shots. One goes much higher. Which one lands farther away?",
+    "body": "Try 30° and 60° at the same speed. On level ground, with no air resistance, the landing spots might surprise you.",
+    "topicTag": "Physics"
+  }
+}

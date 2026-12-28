@@ -1,4 +1,10 @@
-# Zawvee social video studio
+# Zawvee social video platform
+
+[Engine and setup](engine/README.md) · [Teaching examples](examples) · [Caption guide](editorial/README.md) · [250 hooks](editorial/hooks.json)
+
+Local workspace users should enter `studio` first. The top-level videos link points to the same workspace. Run `npm ci` and `npx playwright install chromium` once on a new machine. Only the final render host needs the media bundle.
+
+![A fractions lesson rendered by the shared engine](editorial/fractions.png)
 
 [Production rules](AGENTS.md) · [1,000 topic catalogue](queue/catalog.json) · [Available now](queue/topics.json) · [Claims](queue/in_progress.json) · [Completed](queue/created_videos.json)
 
@@ -16,7 +22,7 @@ python3 tools/tracker.py list --count 10
 
 For a new agent, give it the following assignment.
 
-> Read AGENTS.md and inspect both visual references. Use your unique worker name. Claim one available topic, make and review the video, deliver both resolutions with optional subtitles and finish the claim. Report the dated files and queue status. Leave publishing to me.
+> Read AGENTS.md and inspect both visual references. Use your unique worker name. Claim one available topic. Write lesson.json and script.md. Preview the lesson, prepare its audio, then deliver the 4K and 1080p exports, full subtitles and post.txt with two hashtags. Review and finish the claim. If working remotely submit to the coordinator for rendering and review. Report the dated files and queue status. Leave publishing to me.
 
 ## How many videos for one million views?
 
@@ -37,4 +43,4 @@ After 30 originals have a complete measurement window, compute the mean combined
 
 ## Sharing
 
-The working folder is local. The Git exclusions keep MP4s, audio, render frames, local binaries and dependencies out of a normal commit. Source, screenshots, small brand assets and JSON travel with the text. Use [media.sha256](media.sha256) to restore the five local MP4s to their exact paths from the media bundle. Unpack [local-media.zip](local-media.zip) from the project root. For a fresh workspace, extract the startup archive first, then the media archive in the same directory. Never overwrite an active queue with a starter copy. Run `shasum -a 256 -c media.sha256`. Keep the real queue on one shared local checkout. Separate clones cannot coordinate claims. See AGENTS.md for setup and recovery.
+The source and reference stills are in Git. Full media stays local. The Git exclusions keep MP4s, audio, render frames, local binaries and dependencies out of a normal commit. Source, screenshots, small brand assets and JSON travel with the text. Use [media.sha256](media.sha256) to restore the five local MP4s to their exact paths from the media bundle. Unpack the separately supplied local-media.zip from the project root. For a fresh workspace, extract the startup archive first, then the media archive in the same directory. Never overwrite an active queue with a starter copy. Run `shasum -a 256 -c media.sha256`. Keep the real queue on one shared local checkout. Separate clones cannot coordinate claims. See AGENTS.md for setup and recovery.

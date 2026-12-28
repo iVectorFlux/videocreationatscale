@@ -13,3 +13,6 @@ queue/.lock
 .local/
 local-media.zip
 studio-starter.zip
+
+videos/
+.studio.lock

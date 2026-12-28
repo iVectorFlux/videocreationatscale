@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "id": "Z0087",
+  "title": "When does a classroom become a zoo?",
+  "scenes": [
+    {
+      "at": 0,
+      "heading": ["A classroom", "or a zoo?"],
+      "visual": {
+        "kind": "words",
+        "words": ["Our class", "is like", "a zoo."],
+        "focus": 2
+      }
+    },
+    {
+      "at": 5,
+      "heading": ["A simile"],
+      "visual": {
+        "kind": "words",
+        "words": ["Our class", "is like", "a zoo."],
+        "focus": 2
+      },
+      "note": "An explicit comparison"
+    },
+    {
+      "at": 9,
+      "heading": ["Remove “like”."],
+      "visual": {
+        "kind": "words",
+        "words": ["Our class", "is", "a zoo."],
+        "focus": 2
+      },
+      "camera": "push"
+    },
+    {
+      "at": 14,
+      "heading": ["A metaphor"],
+      "visual": {
+        "kind": "words",
+        "words": ["Our class", "is", "a zoo."],
+        "focus": 3
+      }
+    },
+    {
+      "at": 19,
+      "heading": ["What do you hear?"],
+      "visual": {
+        "kind": "process",
+        "steps": ["A noisy zoo", "A shared quality", "A noisy class"]
+      }
+    }
+  ],
+  "speech": [
+    {
+      "start": 0,
+      "end": 4.7,
+      "text": "Our class is like a zoo. Can you hear the noise?"
+    },
+    {
+      "start": 5,
+      "end": 8.8,
+      "text": "That comparison uses like. It’s a simile."
+    },
+    {
+      "start": 9,
+      "end": 13.6,
+      "text": "Take out one word. Our class is a zoo."
+    },
+    {
+      "start": 14,
+      "end": 18.6,
+      "text": "Now it’s a metaphor. Nobody actually grew a tail."
+    },
+    {
+      "start": 19,
+      "end": 21.8,
+      "text": "Think of the noise at a zoo."
+    },
+    {
+      "start": 22,
+      "end": 24.8,
+      "text": "Now imagine it in your classroom."
+    }
+  ],
+  "post": {
+    "hook": "“Our class is like a zoo.” Now take out “like”.",
+    "body": "The room sounds just as noisy, but one little word makes the difference between a simile and a metaphor.",
+    "topicTag": "EnglishGrammar"
+  }
+}

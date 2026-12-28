@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "id": "Z0141",
+  "title": "Can two sixths equal one third?",
+  "scenes": [
+    {
+      "at": 0,
+      "heading": ["Two sixths or", "one third?"],
+      "visual": {
+        "kind": "fraction",
+        "parts": 6,
+        "filled": 2
+      }
+    },
+    {
+      "at": 4,
+      "heading": ["Six equal slices"],
+      "visual": {
+        "kind": "fraction",
+        "parts": 6,
+        "filled": 0
+      },
+      "camera": "push"
+    },
+    {
+      "at": 8,
+      "heading": ["Take two."],
+      "visual": {
+        "kind": "fraction",
+        "parts": 6,
+        "filled": 2
+      },
+      "equation": "2 / 6"
+    },
+    {
+      "at": 12,
+      "heading": ["Pair the slices."],
+      "visual": {
+        "kind": "grid",
+        "rows": 3,
+        "columns": 2,
+        "filled": 2
+      },
+      "note": "One blue pair out of three pairs"
+    },
+    {
+      "at": 17,
+      "heading": ["Three equal parts"],
+      "visual": {
+        "kind": "fraction",
+        "parts": 3,
+        "filled": 1
+      },
+      "equation": "1 / 3"
+    },
+    {
+      "at": 21,
+      "heading": ["Same amount."],
+      "visual": {
+        "kind": "fraction",
+        "parts": 3,
+        "filled": 1
+      },
+      "equation": "2 / 6 = 1 / 3"
+    }
+  ],
+  "speech": [
+    {
+      "start": 0,
+      "end": 3.7,
+      "text": "Which is bigger, two sixths or one third?"
+    },
+    {
+      "start": 4,
+      "end": 7.7,
+      "text": "Cut a circle into six equal slices."
+    },
+    {
+      "start": 8,
+      "end": 11.5,
+      "text": "Take two. That’s two sixths."
+    },
+    {
+      "start": 12,
+      "end": 16.5,
+      "text": "Pair up all six slices. Now you have three pairs."
+    },
+    {
+      "start": 17,
+      "end": 20.7,
+      "text": "Your two slices make one of those three pairs."
+    },
+    {
+      "start": 21,
+      "end": 24.9,
+      "text": "Two sixths and one third are exactly equal."
+    }
+  ],
+  "post": {
+    "hook": "Can you turn two slices into one without eating any?",
+    "body": "Keep an eye on the blue bit. We’re changing the way we cut the circle, and that’s all it takes to turn two sixths into one third.",
+    "topicTag": "Fractions"
+  }
+}

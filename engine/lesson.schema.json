@@ -1,0 +1,337 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "id", "title", "scenes", "speech", "post"],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^Z[0-9]{4}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "^(?!\\s)(?!.*\\s$)[^\\x00-\\x1f<>]+$"
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["at", "heading", "visual"],
+        "properties": {
+          "at": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 24
+          },
+          "heading": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 26,
+              "pattern": "^(?!\\s)(?!.*\\s$)[^\\x00-\\x1f]+$"
+            },
+            "minItems": 0,
+            "maxItems": 3
+          },
+          "visual": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["kind", "items"],
+                "properties": {
+                  "kind": {
+                    "const": "bars"
+                  },
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["label", "value"],
+                      "properties": {
+                        "label": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 13,
+                          "pattern": "^(?!\\s)(?!.*\\s$)[^\\x00-\\x1f<>]+$"
+                        },
+                        "value": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1000000
+                        }
+                      }
+                    },
+                    "minItems": 2,
+                    "maxItems": 5
+                  },
+                  "unit": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 10,
+                    "pattern": "^(?!\\s)(?!.*\\s$)[^\\x00-\\x1f<>]+$"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["kind", "values", "x", "y"],
+                "properties": {
+                  "kind": {
+                    "const": "graph"
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": -1000000.0,
+                      "maximum": 1000000.0
+                    },
+                    "minItems": 2,
+                    "maxItems": 15
+                  },
+                  "x": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 16,
+                    "pattern": "^(?!\\s)(?!.*\\s$)[^\\x00-\\x1f<>]+$"
+                  },
+                  "y": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 16,
+                    "pattern": "^(?!\\s)(?!.*\\s$)[^\\x00-\\x1f<>]+$"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["kind", "parts", "filled"],
+                "properties": {
+                  "kind": {
+                    "const": "fraction"
+                  },
+                  "parts": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 16
+                  },
+                  "filled": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 16
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["kind", "rows", "columns", "filled"],
+                "properties": {
+                  "kind": {
+                    "const": "grid"
+                  },
+                  "rows": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10
+                  },
+                  "columns": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10
+                  },
+                  "filled": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["kind", "steps"],
+                "properties": {
+                  "kind": {
+                    "const": "process"
+                  },
+                  "steps": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 19,
+                      "pattern": "^(?!\\s)(?!.*\\s$)[^\\x00-\\x1f<>]+$"
+                    },
+                    "minItems": 2,
+                    "maxItems": 4
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["kind", "words", "focus"],
+                "properties": {
+                  "kind": {
+                    "const": "words"
+                  },
+                  "words": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 15,
+                      "pattern": "^(?!\\s)(?!.*\\s$)[^\\x00-\\x1f<>]+$"
+                    },
+                    "minItems": 2,
+                    "maxItems": 4
+                  },
+                  "focus": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["kind", "angle", "speed", "gravity"],
+                "properties": {
+                  "kind": {
+                    "const": "projectile"
+                  },
+                  "angle": {
+                    "type": "number",
+                    "minimum": 10,
+                    "maximum": 75
+                  },
+                  "speed": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 50
+                  },
+                  "gravity": {
+                    "type": "number",
+                    "minimum": 0.1,
+                    "maximum": 30
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["kind", "length", "gravity"],
+                "properties": {
+                  "kind": {
+                    "const": "pendulum"
+                  },
+                  "length": {
+                    "type": "number",
+                    "minimum": 0.25,
+                    "maximum": 5
+                  },
+                  "gravity": {
+                    "type": "number",
+                    "minimum": 0.1,
+                    "maximum": 30
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["kind"],
+                "properties": {
+                  "kind": {
+                    "const": "foil"
+                  }
+                }
+              }
+            ]
+          },
+          "camera": {
+            "enum": ["fixed", "push", "pull"]
+          },
+          "equation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24,
+            "pattern": "^(?!\\s)(?!.*\\s$)[^\\x00-\\x1f]+$"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "pattern": "^(?!\\s)(?!.*\\s$)[^\\x00-\\x1f<>]+$"
+          }
+        }
+      },
+      "minItems": 3,
+      "maxItems": 12
+    },
+    "speech": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["start", "end", "text"],
+        "properties": {
+          "start": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 24.6
+          },
+          "end": {
+            "type": "number",
+            "minimum": 0.3,
+            "maximum": 25
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 84,
+            "pattern": "^(?!\\s)(?!.*\\s$)[^\\x00-\\x1f<>]+$"
+          }
+        }
+      },
+      "minItems": 3,
+      "maxItems": 26
+    },
+    "post": {
+      "type": "object",
+      "required": ["hook", "body", "topicTag"],
+      "additionalProperties": false,
+      "properties": {
+        "hook": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 112,
+          "pattern": "^(?!\\s)(?!.*\\s$)[^\\x00-\\x1f#<>]+$"
+        },
+        "body": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 170,
+          "pattern": "^(?!\\s)(?!.*\\s$)[^\\x00-\\x1f#<>]+$"
+        },
+        "topicTag": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9]{1,23}$"
+        }
+      }
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}
