@@ -2,7 +2,7 @@
 
 from pathlib import Path
 from datetime import date, datetime, timedelta, timezone
-import argparse, os, json, fcntl, tempfile, shutil, subprocess, re, hashlib, secrets, sys
+import argparse, os, json, fcntl, tempfile, subprocess, re, hashlib, secrets, sys
 
 ROOT = Path(__file__).resolve().parents[1]
 Q = ROOT / "queue"
@@ -57,6 +57,55 @@ def commit(state, C):
         "new_created": len(done),
         "reference": 1,
     }
+
+
+def delivery(job, destination, title):
+    """Portable local player, no CDN or local server needed."""
+    from html import escape
+    from urllib.parse import quote
+
+    def url(name):
+        return quote(os.path.relpath(job / name, destination.parent))
+
+    post = (job / "post.txt").read_text().strip()
+    markup = f"""<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(title)} · Zawvee</title>
+<style>
+*{{box-sizing:border-box}}body{{margin:0;background:#fcf9f4;color:#181719;font:18px/1.5 system-ui,sans-serif}}
+main{{display:flex;align-items:center;justify-content:center;gap:5vw;max-width:1040px;margin:auto;padding:5vh 24px;min-height:100vh}}
+video{{background:#181719;border-radius:16px;width:min(40vw,45vh);aspect-ratio:9/16}}
+section{{max-width:460px}}h1{{font-size:clamp(30px,4vw,47px);font-weight:560;letter-spacing:-.04em;line-height:1.07;margin:.6em 0}}
+b{{color:#a73b0d}}p{{white-space:pre-wrap;user-select:all}}a,button{{color:#233bfa;font:inherit;font-weight:550;cursor:pointer}}
+button,.primary{{display:inline-block;border:0;background:#181719;color:white;padding:12px 17px;border-radius:10px;text-decoration:none}}
+button{{background:#233bfa}}nav{{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-size:16px}}
+footer{{margin-top:22px;display:flex;gap:22px;font-size:15px}}
+@media(max-width:720px){{main{{flex-direction:column;align-items:center;padding:20px}}video{{width:min(86vw,31vh)}}}}
+</style>
+<main><video controls playsinline preload="metadata" src="{url('share.mp4')}#t=0.1"></video>
+<section><b>Zawvee</b><h1>{escape(title)}</h1>
+<nav><a class="primary" download href="{url('share.mp4')}">Download 1080p</a><a download href="{url('master-4k.mp4')}">Download 4K</a></nav>
+<p id="post">{escape(post)}</p><button id="copy">Copy caption and hashtags</button>
+<footer><a download href="{url('post.txt')}">Caption file</a><a download href="{url('captions.srt')}">Subtitles</a></footer>
+</section></main><script>
+const btn=document.querySelector('#copy'),post=document.querySelector('#post');
+btn.onclick=async()=>{{
+ try{{await navigator.clipboard.writeText(post.textContent);btn.textContent="Copied"}}
+ catch{{const r=document.createRange();r.selectNodeContents(post);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);btn.textContent="Text selected · press ⌘C or Ctrl+C"}}
+}};
+</script></html>"""
+    with tempfile.NamedTemporaryFile(
+        "w", encoding="utf-8", dir=destination.parent, delete=False
+    ) as f:
+        f.write(markup)
+    os.replace(f.name, destination)
+    return dict(
+        preview=str(destination),
+        video=str(job / "share.mp4"),
+        master=str(job / "master-4k.mp4"),
+        subtitles=str(job / "captions.srt"),
+        caption=post,
+    )
 
 
 def media(p, dim):
@@ -233,11 +282,6 @@ def main():
                         **dict.fromkeys(checks, False),
                     },
                 )
-                shutil.copytree(
-                    ROOT / "template",
-                    path / "source",
-                    ignore=shutil.ignore_patterns("frames", "stills", "node_modules"),
-                )
             commit(st, C)
             return jobs
         job = owned(st)
@@ -337,8 +381,12 @@ def main():
             master_sha256=mh,
             reviewer=qa["reviewer"],
         )
+        title = C[a.id]["topic"]
+        info = delivery(path, path / "watch.html", title)
         st["created"][a.id] = row
-        return commit(st, C)
+        stats = commit(st, C)
+        delivery(path, ROOT / "videos/latest.html", title)
+        return {**stats, "delivery": info}
 
 
 if __name__ == "__main__":

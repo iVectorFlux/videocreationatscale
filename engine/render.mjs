@@ -69,6 +69,7 @@ try {
     "voice.json",
     JSON.stringify(
       {
+        ...(spec.audio === "music" ? { skipNarration: true } : {}),
         seconds: 25.2,
         voice_id: "voice_vc_e73ffe29789c_4026c777cbb0498cb636720228260356",
         caption: {

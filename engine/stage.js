@@ -56,6 +56,76 @@ function arrow(x, y, dx, dy, color) {
     );
 }
 const component = {
+  apples({ from, to, count }, u) {
+    // The leftmost fruit stays put as each added or given-away apple travels.
+    const total = Math.max(from, to),
+      changed = Math.abs(from - to);
+    const places = (n) =>
+      Array.from(
+        { length: n },
+        (_, i) => (i - (n - 1) / 2) * Math.min(176, 690 / Math.max(1, n - 1)),
+      );
+    const a = places(from),
+      b = places(to);
+    const shift = smooth((u - 0.62) / 0.28);
+    line(
+      [
+        [-356, 110],
+        [356, 110],
+      ],
+      ink,
+      8,
+    );
+    for (let i = 0; i < total; i++) {
+      const join = i >= from,
+        leave = i >= to;
+      const step = join ? i - from : from - 1 - i;
+      const progress = smooth((u / 0.66) * changed - step);
+      const x = join
+        ? b[i]
+        : leave
+          ? a[i]
+          : a[i] + (b[i] - a[i]) * (to > from ? smooth(u * 5) : shift);
+      const size = Math.min(1, 5.45 / total);
+      const k = join ? progress : leave ? 1 - progress : 1;
+      if (!k) continue;
+      ctx.save();
+      ctx.translate(x + (1 - k) * 100, 110 - 64 * size - (1 - k) * 310);
+      ctx.scale(size * k, size * k);
+      ctx.rotate((1 - k) * 0.42);
+      line(
+        [
+          [0, -37],
+          [7, -88],
+        ],
+        ink,
+        9,
+      );
+      ctx.fillStyle = "#208663";
+      ctx.beginPath();
+      ctx.ellipse(-19, -83, 0.34 * 64, 12, 0.45, 0, 2 * Math.PI);
+      ctx.fill();
+      ctx.fillStyle = orange;
+      ctx.beginPath();
+      ctx.moveTo(0, -45);
+      ctx.bezierCurveTo(82, -85, 77, 48, 26, 63);
+      ctx.bezierCurveTo(8, 69, 9, 59, 0, 59);
+      ctx.bezierCurveTo(-10, 59, -10, 69, -26, 63);
+      ctx.bezierCurveTo(-77, 48, -82, -85, 0, -45);
+      ctx.fill();
+      line(
+        [
+          [-39, -11],
+          [-33, -23],
+        ],
+        paper,
+        8,
+      );
+      ctx.restore();
+      if (count && i < to && u * 1.3 * to >= i)
+        label(String(i + 1), x, 220, 70, 95, blue, 620);
+    }
+  },
   bars({ items, unit = "" }, u) {
     const peak = Math.max(...items.map((a) => a.value));
     items.forEach(({ value, label: text }, i) => {
@@ -266,7 +336,7 @@ function frame(spec, index) {
       pull: 1.06 - 0.12 * smooth(u),
     }[scene.camera ?? "fixed"];
     ctx.scale(camera, camera);
-    ctx.globalAlpha *= entry;
+    if (scene.visual.kind !== "apples") ctx.globalAlpha *= entry;
     component[scene.visual.kind](scene.visual, u, seconds);
     ctx.restore();
   }

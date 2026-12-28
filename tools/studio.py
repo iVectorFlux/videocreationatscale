@@ -11,7 +11,7 @@ import sys
 import tempfile
 import wave
 
-from tracker import ROOT, media, read, require, sha, write
+from tracker import ROOT, delivery, media, read, require, sha, write
 
 FF = os.environ.get("FFMPEG", "ffmpeg")
 OUTRO = ROOT / "brand/outro-4k.mp4"
@@ -23,6 +23,41 @@ def run(*cmd):
 
 def prepare_audio(job, work):
     source = job / "narration.wav"
+    lesson = read(job / "lesson.json")
+    bed = ROOT / "brand/standard.wav"
+    expected = next(
+        line.split()[0]
+        for line in (ROOT / "media.sha256").read_text().splitlines()
+        if line.endswith("brand/standard.wav")
+    )
+    require(
+        bed.exists() and sha(bed) == expected,
+        "Restore brand/standard.wav from the private media pack",
+    )
+    require(
+        not (job / "music.wav").exists(),
+        "Remove the per-job music file. Music is centrally supplied.",
+    )
+    if lesson.get("audio") == "music":
+        require(not source.exists(), "Remove narration.wav or select narrated mode")
+        run(
+            FF,
+            "-v",
+            "error",
+            "-y",
+            "-i",
+            bed,
+            "-t",
+            "25.2",
+            "-af",
+            "loudnorm=I=-21:TP=-3:LRA=9",
+            "-ar",
+            "48000",
+            "-ac",
+            "2",
+            work / "source/lesson.wav",
+        )
+        return expected
     with wave.open(str(source), "rb") as audio:
         duration = audio.getnframes() / audio.getframerate()
     last = read(job / "lesson.json")["speech"][-1]["end"]
@@ -31,18 +66,20 @@ def prepare_audio(job, work):
         "Supply narration.wav through the final cue, at most 25.2 s",
     )
     require(not silent(source), "Narration appears silent")
-    bed = job / "music.wav"
+    pilot = ROOT / "reference/study/source/lesson.wav"
+    premixed = lesson["id"] == "Z0000" and pilot.exists() and sha(source) == sha(pilot)
     args = [FF, "-v", "error", "-y", "-i", source]
-    if bed.exists():
+    if not premixed:
         args += [
             "-i",
             bed,
             "-filter_complex",
-            "[0:a]loudnorm=I=-17:TP=-3:LRA=9[v];"
-            "[1:a]loudnorm=I=-35:TP=-12:LRA=9[m];"
+            "[0:a]loudnorm=I=-17:TP=-3:LRA=9,apad,atrim=end=25.2[v];"
+            "[1:a]loudnorm=I=-35:TP=-9:LRA=9[m];"
             "[v][m]amix=inputs=2:normalize=0:duration=first",
         ]
     run(*args, "-ar", "48000", "-ac", "2", "-t", "25.2", work / "source/lesson.wav")
+    return expected
 
 
 def silent(file):
@@ -145,7 +182,7 @@ def produce(job, action):
             if p.exists()
         }
         if action == "render":
-            prepare_audio(job, work)
+            music_hash = prepare_audio(job, work)
         run("node", ROOT / "engine/render.mjs", action, spec, src)
         for filename in ["voice.json", "captions.srt", "storyboard.png", "post.txt"]:
             (src / filename).replace(work / filename)
@@ -180,6 +217,7 @@ def produce(job, action):
                 inputs=inputs,
                 id=read(spec)["id"],
                 outro=expected,
+                music=music_hash,
                 captions=sha(work / "captions.srt"),
                 post=sha(work / "post.txt"),
                 engine=1,
@@ -207,6 +245,14 @@ def produce(job, action):
         for p in work.iterdir():
             if p.is_file():
                 p.replace(job / p.name)
+        if action == "render":
+            print(
+                json.dumps(
+                    delivery(job, job / "watch.html", read(spec)["title"]),
+                    indent=2,
+                    ensure_ascii=False,
+                )
+            )
 
 
 if __name__ == "__main__":

@@ -84,3 +84,14 @@ test("250 distinct hooks across 50 units match catalog IDs", () => {
     assert.ok(h.hook.length <= 112);
   }
 });
+test("music-only apple story keeps one action visible and counts before the equation", () => {
+  const story = validate(load("apples"));
+  assert.equal(story.audio, "music");
+  assert.deepEqual(
+    story.scenes.map((s) => s.visual.to),
+    [5, 3, 3, 3, 3],
+  );
+  assert.ok(story.scenes.slice(0, -1).every((s) => !s.equation));
+  story.scenes[1].heading = [];
+  assert.throws(() => validate(story), /readable story/);
+});

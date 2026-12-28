@@ -82,6 +82,10 @@ with tempfile.TemporaryDirectory() as d:
                 subprocess.run(
                     [sys.executable, str(tmp / "tools/watch.py"), "--once"], check=True
                 )
+                assert not (p / "source").exists()
+                assert (p / "watch.html").exists()
+                latest = (tmp / "videos/latest.html").read_text()
+                assert p.name + "/share.mp4" in latest and "#Zawvee #Physics" in latest
                 assert (p / "ARCHIVED").exists() and run("status")["new_created"] == 1
                 run("claim", "--agent", "test", "--id", j["id"], fail=True)
                 assert (

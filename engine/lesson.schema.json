@@ -258,6 +258,29 @@
                     "const": "foil"
                   }
                 }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["kind", "from", "to"],
+                "properties": {
+                  "kind": {
+                    "const": "apples"
+                  },
+                  "from": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 6
+                  },
+                  "to": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 6
+                  },
+                  "count": {
+                    "type": "boolean"
+                  }
+                }
               }
             ]
           },
@@ -331,6 +354,9 @@
           "pattern": "^[A-Za-z][A-Za-z0-9]{1,23}$"
         }
       }
+    },
+    "audio": {
+      "enum": ["narrated", "music"]
     }
   },
   "$schema": "http://json-schema.org/draft-07/schema#"

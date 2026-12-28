@@ -42,6 +42,11 @@ export function validate(spec) {
       (spec.scenes[i + 1]?.at ?? 25.2) - at >= 1.2 - 1e-8,
       "Allow at least 1.2 seconds per scene, in order",
     );
+    if (spec.audio === "music")
+      check(
+        spec.scenes[i].heading.length > 0,
+        "Give music-only lessons a readable story in every scene",
+      );
     if (v.kind === "grid")
       check(v.filled <= v.rows * v.columns, "Grid capacity exceeded");
     if (v.kind === "fraction")

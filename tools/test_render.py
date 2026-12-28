@@ -42,3 +42,25 @@ with tempfile.TemporaryDirectory() as folder:
     print(
         "Frame checks passed. Distinct storyboards, repeatable output, pendulum and overflow checks passed."
     )
+
+if (root / "brand/standard.wav").exists():
+    import shutil, wave
+    from studio import prepare_audio, silent
+
+    with tempfile.TemporaryDirectory() as folder:
+        d = Path(folder)
+        (d / "source").mkdir()
+        shutil.copy(root / "examples/apples.json", d / "lesson.json")
+        prepare_audio(d, d)
+        audio = d / "source/lesson.wav"
+        assert not silent(audio)
+        with wave.open(str(audio), "rb") as wav:
+            assert wav.getnframes() == 25.2 * 48000
+        # Exercise the mix filter without sending a request to a voice provider.
+        audio.replace(d / "narration.wav")
+        shutil.copy(root / "examples/fractions.json", d / "lesson.json")
+        prepare_audio(d, d)
+        assert not silent(audio)
+        with wave.open(str(audio), "rb") as wav:
+            assert wav.getnframes() == 25.2 * 48000
+        print("Standard track and narration mix paths passed.")

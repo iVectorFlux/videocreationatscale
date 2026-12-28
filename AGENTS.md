@@ -4,9 +4,17 @@ This file governs work inside this folder. Follow the current user brief first. 
 
 ## Production entry point
 
-Run commands from the Git root. In the local social media video platform folder, first enter studio. Read [the shared engine guide](engine/README.md) and [the caption guide](editorial/README.md). All new episodes use lesson.json, script.md and narration.wav in the assigned folder. The lesson author supplies a post hook, supporting line and one topic tag. The renderer adds #Zawvee, typography, timing, subtitles and closing artwork. Never invent reach or performance claims.
+Run commands from the Git root. In the local social media video platform folder, first enter studio. Read [the shared engine guide](engine/README.md) and [the caption guide](editorial/README.md). Each new episode needs lesson.json and script.md in its assigned folder. Narrated lessons also need a dry narration.wav. Use the same standard music for every lesson. The lesson author supplies a post hook, supporting line and one topic tag. The renderer adds #Zawvee, typography, timing, subtitles and closing artwork. Never invent reach or performance claims.
 
 If ZAWVEE_HOST is configured, use tools/team.py for all assignments and submissions. Do not use the worker’s local queue. Finish and review on the coordinator only. If no host is configured, the local checkout is the coordinator.
+
+### Quick start for any agent
+
+1. Work from the Git root. Read the brief and claim exactly one topic unless asked for a batch. Use the coordinator when working remotely. Do not create another database, project tree or asset library.
+2. Choose one target grade. For grades 1–6, start with [Mia shares her apples](examples/apples.json). Write a tiny story a child can follow with the sound off. For older learners, choose one idea to explain in depth.
+3. Choose the audio mode before writing. Use the approved voice API if available for narration. If no voice service is available and narration was not specifically requested, use the music mode in section 8. Every mode uses the same track.
+4. Write the post and story together. Check the storyboard, preview the timing, render both resolutions and complete QA. A remote submission alone is not a finished video.
+5. **Show the finished video first in your reply.** Paste the complete post and two hashtags underneath it. Offer direct downloads. Follow section 11 even when a tool has already printed file paths.
 
 ## 1. Look before you design
 
@@ -31,7 +39,7 @@ Replace editor-01 with your own unique worker ID. Save the returned ID, agent, t
 
 - One/day is the default. The first free local calendar date from today receives slot 01. Use `--date YYYY-MM-DD` for a specific earliest release date. These are planned release slots. Creation timestamps are UTC. The historical pilot has no reserved future slot.
 - To produce ten in one session for ten daily releases use `claim --agent batch-01 --count 10`. To reserve ten on one date use `--count 10 --per-day 10` only when requested. Existing slots are skipped. A batch coordinator must hand off the returned jobs with the exact registered agent and token. Alternatively each worker claims independently. Never combine both approaches for one assignment.
-- Work in `videos/YYYY-MM-DD/NN-Z####-token/`. The token separates retries. Never reuse another worker’s frames or audio. Each folder starts with brief.json, qa.json and a source directory. Keep script.md, captions.srt, lesson.json, narration.wav, post.txt, master-4k.mp4 and share.mp4 there. Store research, edit notes and asset provenance with the job. Use private storage for voice state and credentials.
+- Work in `videos/YYYY-MM-DD/NN-Z####-token/`. The token separates retries. Never reuse another worker’s frames or audio. New local claims start with brief.json and qa.json. Keep all inputs and outputs directly in this folder. The engine manages temporary frames. Never copy the template, soundtrack or outro into every job. Store research, edit notes and asset provenance with the job. Use private storage for voice state and credentials.
 - Look at the latest ten completed topics and current claims. Check the underlying explanation and visual trick, not just the title. Avoid repeating a concept with a cosmetic number change. When there is a genuine collision, release with the related ID in the reason and select a different explicit ID. Flag catalog corrections for the coordinator. Avoid changing an existing ID’s meaning.
 - A single worker owns each job. Researchers and reviewers can supply notes without claiming again. Use one checkout for all workers. Git, email, copied JSON and file sync across machines cannot coordinate locks. For remote teams, one coordinator runs all queue commands in the authoritative checkout.
 
@@ -39,18 +47,36 @@ Replace editor-01 with your own unique worker ID. Save the returned ID, agent, t
 
 Write the following in script.md before drawing. Include the stable ID, exact grade target within the assigned range, one question, the expected wrong guess, one correct takeaway, the visual proof, timing, narration, selective screen text, sound cues, source notes and assumptions. Record a derivation for arithmetic and a reliable source for factual claims. Check changing facts against current primary sources. Topic titles are prompts to investigate. Correct misleading premises before scripting.
 
-| Audience | Treatment |
-|---|---|
-| K–2 | Concrete objects, short spoken phrases, count or compare visibly. Prefer pictures to symbols. |
-| 3–5 | Predict, test and name one concept. Use familiar quantities and simple diagrams. |
-| 6–8 | Make one relationship visible. Label any unfamiliar variable beside its object. |
-| 9–12 | Include one precise insight, model condition or short derivation. Show why the result follows. |
+### Grades 1–6 always use a story
+
+Give the child one familiar situation, one visible change and one question they can answer. Start with a person or animal doing something. Keep the same setting, objects and names until the end. A sentence like “Sam has three shells” is a complete opening. A definition of addition is not needed. Use this rule for every subject, including science. If a band crosses grade six, teach to the younger grade unless the brief explicitly targets an older learner.
+
+| Grade | Story and language | Target lesson words |
+|---|---|---|
+| K–2 | Use objects the child can point to. Start with totals up to 5 or 10. Say one action per short sentence. | 20–32 |
+| 3–4 | One everyday goal, one calculation or observation, one answer. Show groups or sharing with the actual objects. | 28–40 |
+| 5–6 | Keep the story. Add one short “why” after the result. Introduce at most one new term and explain it with the picture. | 35–45 |
+| 7–8 | Connect one observation to a labelled diagram or relationship. Define unfamiliar symbols as they appear. | 40–52 |
+| 9–12 | Use one model, condition or short derivation. State assumptions and show why the result follows. | 45–60 |
+
+For addition, bring the new objects into the original group one at a time. For subtraction, visibly move the given-away objects out of the group. Leave the rest in view. Count once at a natural pace, pointing to or labelling each object. Avoid simultaneous operations, mental shortcuts, negative numbers in early arithmetic, abstract counters when a familiar object would work, and screens full of equations. Do not jump to a new picture that simply announces the answer.
+
+| Lesson | Opening | Change and question | Resolution |
+|---|---|---|---|
+| Grade 1 addition | Mia has two apples. | Sam brings one more. How many now? | Count together. Mia has three apples. |
+| Grade 1 subtraction | Mia has five apples. | She gives two to Sam. How many are left? | Count the three remaining apples, then optionally show 5 − 2 = 3. |
+| Grade 4 division | Three friends share twelve strawberries. | Give each friend one at a time. How many does each get? | Count four on each plate. |
+| Grade 6 science | Noor spots a puddle in the playground. | After a sunny afternoon it is gone. Where did the water go? | Show water entering the air as invisible vapour. Name evaporation last. |
+
+For grades 1–6, let the viewer guess for at least two seconds. Try 0–5 s for the setup, 5–10 s for the change, 10–15 s for the question and pause, 15–20 s for the visual answer and 20–25.2 s to restate it in the story. Only add a single short equation after the child sees the solution, if helpful. For non-maths lessons leave it out. Use these beats instead of the advanced timing table below. If the engine lacks the right illustration, request a reusable component or choose a clearer representation. Never bury the story under labels to compensate.
+
+**Simplification check before rendering.** Can a child retell what happened in one sentence? Can they point to the answer without reading the equation? Can they tell why the objects changed? If any answer is no, remove a step or rewrite the scene. Do not speed up narration to fit.
 
 Use examples that work across countries. Define units. Treat simulations as illustrations and label accelerated time, simplified scale or idealised conditions when relevant. Keep demonstrations safe for school audiences. Do not prompt children to share personal information. Use original or cleared visuals and audio. Keep source permissions with the job.
 
 ## 4. Write to the clock
 
-Plan 45–60 spoken lesson words, then time the actual voice. Give viewers a guess before showing the answer. Let movement explain at least one beat without a headline. The first frame must work as a thumbnail. Avoid an opening logo, greeting, generic title sequence or long setup.
+For grades 7–12 use the beats below and the grade-specific word target above. Time the actual voice. Give viewers a guess before showing the answer. Let movement explain at least one beat without a headline. The first frame must work as a thumbnail. A concrete story setup can be the hook for younger learners. Avoid an opening logo, greeting, generic title sequence or long setup.
 
 | Time | Picture and sound |
 |---|---|
@@ -109,9 +135,15 @@ Use a formula when it makes the explanation easier. Introduce the idea visually,
 
 ## 8. Record, mix and close
 
-Use one clear, friendly, conversational English narrator with natural curiosity and no exaggerated character voices. Keep the same voice across a series when available. For Sound the pilot used the Detroit planetarium guide from the VoiceCaster catalogue, ID `voice_vc_e73ffe29789c_4026c777cbb0498cb636720228260356`. Use the available audio skill and follow its voice and rights procedures. Read numbers and equations naturally. Check the delivered words and actual pauses by ear.
+**One soundtrack.** Every new render uses the same original Zawvee pilot instrumental at `brand/standard.wav`. The coordinator checks its SHA-256 against media.sha256. It starts at the beginning of the lesson, fades during the handoff and gives way to the supplied outro audio. Never generate or select new music for an episode, send music.wav with a job or mix a second track into narration. If missing, restore the current private media pack before final rendering. The Git repository deliberately excludes audio and video.
 
-Render narration dry. Mix a restrained original instrumental bed or leave breathing space. Use purposeful effects only at matching actions. Start music around 16–22 dB below speech and adjust by ear. Target the finished mix around −16 LUFS integrated with true peaks at or below −1 dBTP, without sacrificing clarity. Check on phone speakers and headphones. Supply a PCM WAV lasting up to 25.2 seconds. The engine creates a 48 kHz stereo lesson mix. Leave the final 0.2 seconds clear of speech. The build pads or trims to 25.2 and fades the last 0.2. Never use this to cut off a sentence.
+**Narrated mode** uses `"audio": "narrated"` or the default. Use one clear, friendly, conversational English narrator with natural curiosity and no exaggerated character voices. Keep the same voice across a series when available. For Sound the pilot used the Detroit planetarium guide from the VoiceCaster catalogue, ID `voice_vc_e73ffe29789c_4026c777cbb0498cb636720228260356`. Use the available audio skill and follow its voice and rights procedures. Read numbers and equations naturally. Check the delivered words and actual pauses by ear.
+
+Use the generated voice.json as a timed brief. Call the agent’s authorised voiceover API using the configured series voice, adapting the fields to the provider. Voice IDs are provider-specific. Keep credentials in the agent’s secure configuration. The renderer does not request speech or spend API credits. Supply dry PCM narration.wav up to 25.2 seconds long. Leave the last 0.2 seconds clear. Align speech cues to the actual recording. The engine mixes the shared music quietly under speech. Only the original Z0000 reference mix bypasses the second music layer.
+
+**Music-led mode** uses `"audio": "music"`. Use this when requested or when a worker has no voice API and spoken teaching is optional. Omit narration.wav. Do not call a voice service. Every scene needs a short readable heading showing the whole story. Put matching timed text in speech for the optional subtitle track. Let the moving objects tell the story even to children who cannot read fluently. The spoken brand ending remains intact. If narration is specifically required and unavailable, keep the job open and hand it to a voice-enabled worker.
+
+Listen at normal volume. The final mix should be near −16 LUFS integrated, with peak at or below −1 dBTP. Avoid competing sounds. Never truncate words to meet the timing.
 
 The ending says “Explore more with Zawvee, the learning platform for curious kids.” The brand sounds like “Zah-vee”. Always spell it **Zawvee** in prose and show **zawvee.com**. Use the exact orange hand and black dot from brand/zawvee_data.js, or the supplied transparent/white PNG for approved static placements. The closing animation already handles the rising hand, bounce, upward move, wordmark, platform line and website. The engine adds both closing subtitle cues automatically.
 
@@ -124,7 +156,7 @@ source tools/env.sh
 JOB="videos/YYYY-MM-DD/NN-Z####-token"
 python3 tools/studio.py check "$JOB"
 python3 tools/studio.py preview "$JOB"
-# After checking the storyboard and supplying narration.wav
+# After reviewing the storyboard, add narration.wav only for narrated lessons
 python3 tools/studio.py render "$JOB"
 ffmpeg -hide_banner -i "$JOB/share.mp4" -af ebur128=peak=true -f null -
 ```
@@ -142,12 +174,13 @@ The script renders 756 lesson frames, appends the 144-frame outro and embeds opt
 
 **Review checklist.** Complete the assigned qa.json after watching the export in real time. Enter the reviewer name, enough source_notes to verify the explanation and set each boolean true only after checking it.
 
+- For grades 1–6, confirm the single story, visible action, thinking pause and answer in everyday language. Reject clutter, an early answer or unnecessary notation.
 - post — Read post.txt aloud. Verify the hook fits the lesson, the copy sounds human and the only hashtags are #Zawvee and one topic tag. Edit the post fields in lesson.json if needed and render again.
 - facts — Recompute numbers, signs, dimensions, phrasing and limiting conditions. Can a learner answer the opening question?
 - rights — Verify provenance of visuals, audio, brand, fonts and any external material. Keep sensitive data out of commits.
 - motion — Check the first frame, transitions, fastest movement, physical contacts and final rest. Look for frame jumps and visual artefacts.
 - typography — Compare to the middle specimen. Check spacing, reading time, grammar, symbols and phone crop.
-- audio — Listen from first word through the last syllable. Check balance, pronunciation, timing, silence and clipping.
+- audio — Confirm the standard music plays once and the brand line is audible. For narrated lessons listen from first word through the last syllable. Check balance, pronunciation, timing, silence and clipping.
 - subtitles — Read the full track against speech, including the brand line. Avoid covering key graphics.
 - outro — Inspect frames 755 and 756 and final hold. Confirm one clean handoff, no old lesson assets, correct logo, spoken platform and domain.
 - phone_review — Inspect the 1080p copy at phone size, muted and with audio. Check both exports decode all the way through. A second reviewer can perform this check.
@@ -171,4 +204,12 @@ For multiple workers, one coordinator may run `python3 tools/watch.py` in the fo
 - Verify checks archived export hashes. If a file is missing after transfer, restore its original bytes before concluding the topic is available. Retain previous approved versions and document revisions. Do not change archived files behind the tracker.
 - Run `python3 tools/test_queue.py` in the configured environment after tracker changes. It operates in a temporary project. The media portion runs only when the local study exports are present.
 
-Return the two video links, paste the complete post with both hashtags, link post.txt and the subtitle file, subject, grade band, planned date, ID and updated counts. Report any unresolved issue honestly. Never claim a video has been posted just because it has been created.
+## 11. Deliver in chat, ready to share
+
+Use this order in Codex, Antigravity and any other host. Never send someone to browse a database or tree of production folders.
+
+1. Put the **final share.mp4** in the first playable attachment or inline video preview. In Codex use the absolute share.mp4 path in inline media Markdown. Never substitute the silent lesson preview or storyboard. In other hosts use their native video attachment or artifact viewer. If inline playback is unavailable, lead with a clickable watch.html link and a direct MP4 download. Do not claim inline playback if the host cannot show it.
+2. Provide direct links to share.mp4 and master-4k.mp4. Use absolute paths or accessible host attachments. For remote work transfer or attach the actual deliverables through an authorised channel. A coordinator-only path is not a worker download.
+3. Read post.txt and paste its **exact full contents** in one clean copyable block, including line breaks and both hashtags. Do not add labels inside the block. Include links to post.txt and captions.srt separately. Never make the user open an extra file to copy the text.
+4. Add a short note with ID, grade, planned release date, audio mode, review status and counts. Report any blocker. A finished video is not a published post. For batches, provide each video and its matching post together.
+5. The renderer writes watch.html inside each job. After successful finish, videos/latest.html points to the last approved video and offers one-click copy and both downloads. Each individual watch.html remains stable. These local pages use relative paths. Do not send an HTML file alone without its media. Do not duplicate masters into additional delivery directories.

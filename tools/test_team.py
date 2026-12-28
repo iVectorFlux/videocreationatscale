@@ -21,9 +21,12 @@ with tempfile.TemporaryDirectory() as d:
             subprocess.check_output(cmd + ["claim", "--agent", f"worker-{i}"], env=env)
         )[0]
         folder = worker / job["folder"]
-        (folder / "lesson.json").write_text(json.dumps({"id": job["id"]}))
+        (folder / "lesson.json").write_text(
+            json.dumps({"id": job["id"], "audio": "music" if i % 2 else "narrated"})
+        )
         (folder / "script.md").write_text("fixture")
-        (folder / "narration.wav").write_bytes(b"fixture")
+        if not i % 2:
+            (folder / "narration.wav").write_bytes(b"fixture")
         send = cmd + ["submit", str(folder)]
         assert (
             json.loads(subprocess.check_output(send, env=env))["received"] == job["id"]

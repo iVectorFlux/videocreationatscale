@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "id": "Z1001",
+  "title": "Mia shares her apples",
+  "audio": "music",
+  "scenes": [
+    {
+      "at": 0,
+      "heading": ["Mia has", "5 apples."],
+      "visual": {
+        "kind": "apples",
+        "from": 5,
+        "to": 5,
+        "count": true
+      }
+    },
+    {
+      "at": 5,
+      "heading": ["She gives Sam", "2 apples."],
+      "visual": {
+        "kind": "apples",
+        "from": 5,
+        "to": 3,
+        "count": false
+      }
+    },
+    {
+      "at": 10,
+      "heading": ["How many", "are left?"],
+      "visual": {
+        "kind": "apples",
+        "from": 3,
+        "to": 3,
+        "count": false
+      }
+    },
+    {
+      "at": 15,
+      "heading": ["Let’s count."],
+      "visual": {
+        "kind": "apples",
+        "from": 3,
+        "to": 3,
+        "count": true
+      }
+    },
+    {
+      "at": 20,
+      "heading": ["Mia has", "3 apples left."],
+      "visual": {
+        "kind": "apples",
+        "from": 3,
+        "to": 3,
+        "count": false
+      },
+      "equation": "5 − 2 = 3"
+    }
+  ],
+  "speech": [
+    {
+      "start": 0,
+      "end": 4.7,
+      "text": "Mia has 5 apples."
+    },
+    {
+      "start": 5,
+      "end": 9.7,
+      "text": "She gives Sam 2 apples."
+    },
+    {
+      "start": 10,
+      "end": 14.7,
+      "text": "How many are left?"
+    },
+    {
+      "start": 15,
+      "end": 19.7,
+      "text": "Let’s count."
+    },
+    {
+      "start": 20,
+      "end": 24.9,
+      "text": "Mia has 3 apples left."
+    }
+  ],
+  "post": {
+    "hook": "Mia packed five apples. Two went to Sam.",
+    "body": "How many does Mia have left? Pause before the numbers appear and let your child count the apples on screen.",
+    "topicTag": "Subtraction"
+  }
+}

@@ -17,7 +17,6 @@ FILES = {
     "lesson.json": 65536,
     "script.md": 131072,
     "narration.wav": 15000000,
-    "music.wav": 15000000,
 }
 
 
@@ -33,14 +32,18 @@ def receive(message):
     require(action == "submit", "Unknown worker action")
     files = message["files"]
     require(
-        set(files) <= FILES.keys()
-        and set(files) >= {"lesson.json", "script.md", "narration.wav"},
+        set(files) <= FILES.keys() and set(files) >= {"lesson.json", "script.md"},
         "Unexpected or missing file",
     )
     data = {k: base64.b64decode(v, validate=True) for k, v in files.items()}
     require(all(0 < len(v) <= FILES[k] for k, v in data.items()), "Invalid file sizes")
     key = message["id"]
-    require(json.loads(data["lesson.json"])["id"] == key, "Wrong topic ID")
+    lesson = json.loads(data["lesson.json"])
+    require(lesson["id"] == key, "Wrong topic ID")
+    require(
+        ("narration.wav" in data) == (lesson.get("audio") != "music"),
+        "Narration must match audio mode",
+    )
     require(data["script.md"].decode().strip(), "Empty script")
     with (Q / ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
@@ -121,7 +124,7 @@ def main():
         msg = {k: b[k] for k in ("agent", "token", "id")}
         files = {}
         for name, limit in FILES.items():
-            if name == "music.wav" and not (p / name).exists():
+            if name == "narration.wav" and not (p / name).exists():
                 continue
             require((p / name).stat().st_size <= limit, "File too large: " + name)
             files[name] = base64.b64encode((p / name).read_bytes()).decode()
