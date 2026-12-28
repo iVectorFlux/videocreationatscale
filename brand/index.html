@@ -1,0 +1,5 @@
+<meta charset="utf-8"><style>@font-face{font-family:Geist;src:url(geist-latin.woff2);font-weight:100 900}body{margin:0;background:#141518;text-align:center}canvas{height:100vh;cursor:pointer}</style>
+<canvas id="c" width="2160" height="3840"></canvas>
+<audio id="track" src="outro.mp4"></audio>
+<script src="zawvee_data.js"></script><script src="film.js"></script>
+<script>document.fonts.load('800 60px Geist').then(()=>renderFrame(0));c.onclick=()=>track.paused?track.play():track.pause();function play(){if(!track.paused)renderFrame(track.currentTime*30);requestAnimationFrame(play)}play()</script>

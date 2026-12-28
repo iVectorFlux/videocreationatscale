@@ -1,0 +1,40 @@
+# Zawvee social video studio
+
+[Production rules](AGENTS.md) · [1,000 topic catalogue](queue/catalog.json) · [Available now](queue/topics.json) · [Claims](queue/in_progress.json) · [Completed](queue/created_videos.json)
+
+**Start here** — watch [the revised 4K study](reference/study/master-4k.mp4) or its [phone copy](reference/study/share.mp4). Compare [the original V2](reference/Zawvee-Float-v2.mp4). Both are one episode, Z0000. Use the middle type treatment below.
+
+![Three treatments of the same frame](reference/typography.png)
+
+Run in this directory on the configured Mac. The first three commands only inspect the queue.
+
+```sh
+source tools/env.sh
+python3 tools/tracker.py status
+python3 tools/tracker.py list --count 10
+```
+
+For a new agent, give it the following assignment.
+
+> Read AGENTS.md and inspect both visual references. Use your unique worker name. Claim one available topic, make and review the video, deliver both resolutions with optional subtitles and finish the claim. Report the dated files and queue status. Leave publishing to me.
+
+## How many videos for one million views?
+
+Count each original once. Add its views on X, TikTok, Instagram Reels, YouTube Shorts and LinkedIn over the same window, for example each post’s first 30 days. The sum can include repeat viewers and different platform counting methods. These are arithmetic scenarios, not audience forecasts.
+
+| Average combined views per original | Originals needed | Days at 1/day | Production days at 10/day |
+|---:|---:|---:|---:|
+| 250 | 4,000 | 4,000 | 400 |
+| 500 | 2,000 | 2,000 | 200 |
+| 1,000 | 1,000 | 1,000 | 100 |
+| 2,500 | 400 | 400 | 40 |
+| 5,000 | 200 | 200 | 20 |
+| 10,000 | 100 | 100 | 10 |
+| 25,000 | 40 | 40 | 4 |
+| 100,000 | 10 | 10 | 1 |
+
+After 30 originals have a complete measurement window, compute the mean combined views per original. Divide the remaining goal by that mean and round up. Check the median too, since a single breakout can inflate the mean. With zero views the estimate is undefined. Batch production still leaves one scheduled release per day unless explicitly changed. Allow time for posts to accumulate views.
+
+## Sharing
+
+The working folder is local. The Git exclusions keep MP4s, audio, render frames, local binaries and dependencies out of a normal commit. Source, screenshots, small brand assets and JSON travel with the text. Use [media.sha256](media.sha256) to restore the five local MP4s to their exact paths from the media bundle. Unpack [local-media.zip](local-media.zip) from the project root. For a fresh workspace, extract the startup archive first, then the media archive in the same directory. Never overwrite an active queue with a starter copy. Run `shasum -a 256 -c media.sha256`. Keep the real queue on one shared local checkout. Separate clones cannot coordinate claims. See AGENTS.md for setup and recovery.

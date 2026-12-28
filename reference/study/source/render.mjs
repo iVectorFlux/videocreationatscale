@@ -1,0 +1,4 @@
+import {createRequire} from 'node:module';import fs from 'node:fs';import {pathToFileURL} from 'node:url';
+const {chromium}=createRequire(import.meta.url)('playwright'),b=await chromium.launch({...(process.env.CHROME?{channel:'chrome'}:{}),args:['--allow-file-access-from-files']});
+const samples=process.argv.slice(2).map(Number),dir=samples.length?'stills':'frames';fs.mkdirSync(dir,{recursive:true});let i=0;
+await Promise.all(Array.from({length:5},async()=>{let p=await b.newPage();p.on('pageerror',e=>{throw e});await p.goto(pathToFileURL(process.cwd()+'/index.html').href);await p.evaluate(()=>document.fonts.load('800 90px Geist'));while(i<(samples.length||756)){let n=i++;let data=await p.evaluate(f=>{renderFrame(f);return c.toDataURL('image/jpeg',.97).split(',')[1]},samples.length?samples[n]*30:n);fs.writeFileSync(dir+'/'+String(n).padStart(4,'0')+'.jpg',Buffer.from(data,'base64'))}}));await b.close()

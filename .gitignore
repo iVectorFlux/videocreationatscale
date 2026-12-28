@@ -1,0 +1,15 @@
+*.mp4
+*.mov
+*.wav
+*.dat
+frames/
+stills/
+node_modules/
+__pycache__/
+.DS_Store
+queue/.lock
+*.tmp
+.env
+.local/
+local-media.zip
+studio-starter.zip
